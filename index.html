@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Estereoscópica</title>
+    <link rel="shortcut icon" href="imagenes/icon.jpg" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        body {
+            background-color: #c4c4c4; /* Un fondo suave para la página */
+        }
+
+        /* Estilo para que las imágenes de la galería parezcan clicables */
+        .gallery-item {
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- (NUEVO) Estilos para el Carrusel con altura limitada --- */
+        #imageCarousel .carousel-item {
+            height: 600px; /* Altura fija para el contenedor de la diapositiva */
+            background-color: #212529; /* Un fondo oscuro (casi negro) para el "letterboxing" */
+        }
+
+        #imageCarousel .carousel-item img {
+            height: 100%; /* La imagen intenta llenar la altura del contenedor (300px) */
+            width: 100%; /* La imagen intenta llenar el ancho */
+            object-fit: contain; /* ESTA ES LA CLAVE */
+            /* 'contain' asegura que la imagen se redimensione para caber, 
+               manteniendo su aspect ratio, sin ser cortada ni estirada. */
+        }
+        /* --- Fin (NUEVO) --- */
+
+
+        /* --- Estilos para el Masonry Layout --- */
+        /* Usamos la propiedad 'column-count' de CSS para un efecto masonry simple y responsivo */
+        .masonry-gallery {
+            /* 4 columnas en pantallas grandes */
+            column-count: 4; 
+            column-gap: 1rem; /* Espacio entre columnas */
+        }
+
+        .masonry-gallery img {
+            width: 100%;
+            height: auto;
+            display: block; /* Elimina espacio extra debajo de la imagen */
+            margin-bottom: 1rem; /* Espacio vertical entre imágenes */
+            break-inside: avoid; /* Evita que una imagen se parta entre columnas */
+        }
+
+        /* Ajustes responsivos para el Masonry */
+        @media (max-width: 992px) {
+            .masonry-gallery { column-count: 3; }
+        }
+        @media (max-width: 768px) {
+            .masonry-gallery { column-count: 2; }
+        }
+        @media (max-width: 576px) {
+            .masonry-gallery { column-count: 1; }
+        }
+        /* --- Fin Estilos Masonry --- */
+
+
+        /* --- Estilos para el Modal (Lightbox) --- */
+        /* Hacemos el fondo del modal transparente para que solo se vea la imagen */
+        .modal-content {
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .modal-body {
+            padding: 0;
+        }
+
+        /* Personalización del interruptor */
+        .form-switch .form-check-label {
+            font-weight: 500;
+        }
+        
+        /* Ocultar el botón de cierre estándar del modal (opcional, se cierra al hacer clic fuera) */
+        .modal-header .btn-close {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container my-5">
+        
+        <h1 class="text-center mb-4">Galería de Anaglifos y Estéreo</h1>
+
+        <div class="d-flex justify-content-center mb-4">
+            <div class="form-check form-switch fs-4">
+                <input class="form-check-input" type="checkbox" role="switch" id="viewToggle">
+                <label class="form-check-label" for="viewToggle" id="toggleLabel">Modo: Estéreo</label>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2 class="text-center mb-3">Carrusel</h2>
+        <div id="imageCarousel" class="carousel slide shadow-lg mb-5" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="9" aria-label="Slide 10"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="10" aria-label="Slide 11"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="11" aria-label="Slide 12"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="12" aria-label="Slide 13"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="13" aria-label="Slide 14"></button>
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="14" aria-label="Slide 15"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="imagenes/anaglifo/Alan.jpeg" class="d-block w-100 gallery-item" alt="Imagen 1" 
+                         data-anaglyph="imagenes/anaglifo/Alan.jpeg" 
+                         data-stereo="imagenes/estereo/alan.jpeg"
+                         data-bs-toggle="modal" data-bs-target="#imageModal">
+                </div>
+                <div class="carousel-item">
+                    <img src="imagenes/anaglifo/Elza.JPG" class="d-block w-100 gallery-item" alt="Imagen 2" 
+                         data-anaglyph="imagenes/anaglifo/Elza.JPG" 
+                         data-stereo="imagenes/estereo/Elza.jpeg"
+                         data-bs-toggle="modal" data-bs-target="#imageModal">
+                </div>
+                <div class="carousel-item">
+                    <img src="imagenes/anaglifo/Chiles.JPG" class="d-block w-100 gallery-item" alt="Imagen 3" 
+                         data-anaglyph="imagenes/anaglifo/Chiles.JPG" 
+                         data-stereo="imagenes/estereo/chiles.jpeg"
+                         data-bs-toggle="modal" data-bs-target="#imageModal">
+                </div>
+                <div class="carousel-item"><img src="imagenes/anaglifo/adorno.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 4" data-anaglyph="imagenes/anaglifo/adorno.jpeg" 
+                    data-stereo="imagenes/estereo/adorno.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/Angel.JPG" 
+                    class="d-block w-100 gallery-item" alt="Imagen 5" data-anaglyph="imagenes/anaglifo/Angel.JPG" 
+                    data-stereo="imagenes/estereo/Angel.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/arbol.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 6" data-anaglyph="imagenes/anaglifo/arbol.jpeg" 
+                    data-stereo="imagenes/estereo/arbol.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/arduino.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 7" data-anaglyph="imagenes/anaglifo/arduino.jpeg" 
+                    data-stereo="imagenes/estereo/arduino.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/banca.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 8" data-anaglyph="imagenes/anaglifo/banca.jpeg" 
+                    data-stereo="imagenes/estereo/banca.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/barandal.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 9" data-anaglyph="imagenes/anaglifo/barandal.jpeg" 
+                    data-stereo="imagenes/estereo/barandal.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/cilindro.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 10" data-anaglyph="imagenes/anaglifo/cilindro.jpeg" 
+                    data-stereo="imagenes/estereo/cilindro.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/daniel.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 11" data-anaglyph="imagenes/anaglifo/daniel.jpeg" 
+                    data-stereo="imagenes/estereo/daniel.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/gorra.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 12" data-anaglyph="imagenes/anaglifo/gorra.jpeg" 
+                    data-stereo="imagenes/estereo/gorra.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/lap.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 13" data-anaglyph="imagenes/anaglifo/lap.jpeg" 
+                    data-stereo="imagenes/estereo/lap.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/rama.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 14" data-anaglyph="imagenes/anaglifo/rama.jpeg" 
+                    data-stereo="imagenes/estereo/rama.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+
+                <div class="carousel-item"><img src="imagenes/anaglifo/taza.jpeg" 
+                    class="d-block w-100 gallery-item" alt="Imagen 15" data-anaglyph="imagenes/anaglifo/taza.jpeg" 
+                    data-stereo="imagenes/estereo/taza.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+
+        <hr>
+
+        <h2 class="text-center mb-3">Galería de imagenes</h2>
+        <div class="masonry-gallery">
+            <img src="imagenes/anaglifo/Alan.jpeg" class="gallery-item rounded" alt="Imagen 1" data-anaglyph="imagenes/anaglifo/Alan.jpeg" data-stereo="imagenes/estereo/alan.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/Elza.JPG" class="gallery-item rounded" alt="Imagen 2" data-anaglyph="imagenes/anaglifo/Elza.JPG" data-stereo="imagenes/estereo/Elza.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/Chiles.JPG" class="gallery-item rounded" alt="Imagen 3" data-anaglyph="imagenes/anaglifo/Chiles.JPG" data-stereo="imagenes/estereo/chiles.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/adorno.jpeg" class="gallery-item rounded" alt="Imagen 4" data-anaglyph="imagenes/anaglifo/adorno.jpeg" data-stereo="imagenes/estereo/adorno.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/Angel.JPG" class="gallery-item rounded" alt="Imagen 5" data-anaglyph="imagenes/anaglifo/Angel.JPG" data-stereo="imagenes/estereo/Angel.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/arbol.jpeg" class="gallery-item rounded" alt="Imagen 6" data-anaglyph="imagenes/anaglifo/arbol.jpeg" data-stereo="imagenes/estereo/arbol.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/arduino.jpeg" class="gallery-item rounded" alt="Imagen 7" data-anaglyph="imagenes/anaglifo/arduino.jpeg" data-stereo="imagenes/estereo/arduino.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/banca.jpeg" class="gallery-item rounded" alt="Imagen 8" data-anaglyph="imagenes/anaglifo/banca.jpeg" data-stereo="imagenes/estereo/banca.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/barandal.jpeg" class="gallery-item rounded" alt="Imagen 9" data-anaglyph="imagenes/anaglifo/barandal.jpeg" data-stereo="imagenes/estereo/barandal.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/cilindro.jpeg" class="gallery-item rounded" alt="Imagen 10" data-anaglyph="imagenes/anaglifo/cilindro.jpeg" data-stereo="imagenes/estereo/cilindro.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/daniel.jpeg" class="gallery-item rounded" alt="Imagen 11" data-anaglyph="imagenes/anaglifo/daniel.jpeg" data-stereo="imagenes/estereo/daniel.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/gorra.jpeg" class="gallery-item rounded" alt="Imagen 12" data-anaglyph="imagenes/anaglifo/gorra.jpeg" data-stereo="imagenes/estereo/gorra.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/lap.jpeg" class="gallery-item rounded" alt="Imagen 13" data-anaglyph="imagenes/anaglifo/lap.jpeg" data-stereo="imagenes/estereo/lap.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/rama.jpeg" class="gallery-item rounded" alt="Imagen 14" data-anaglyph="imagenes/anaglifo/rama.jpeg" data-stereo="imagenes/estereo/rama.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+            <img src="imagenes/anaglifo/taza.jpeg" class="gallery-item rounded" alt="Imagen 15" data-anaglyph="imagenes/anaglifo/taza.jpeg" data-stereo="imagenes/estereo/taza.jpeg" data-bs-toggle="modal" data-bs-target="#imageModal">
+        </div>
+
+    </div> <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <img src="" id="modalImage" class="img-fluid w-100">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // Espera a que todo el documento esté cargado
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- 1. Lógica para el Modal (Lightbox) ---
+            
+            const imageModal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const viewToggle = document.getElementById('viewToggle');
+
+            // Escuchamos el evento 'show.bs.modal'
+            // Este evento se dispara JUSTO ANTES de que el modal se muestre
+            imageModal.addEventListener('show.bs.modal', function (event) {
+                
+                // 'event.relatedTarget' es el elemento que disparó el modal (la imagen en la que se hizo clic)
+                const triggerImage = event.relatedTarget;
+
+                // Obtenemos las rutas de las dos versiones de la imagen desde los atributos 'data-*'
+                const anaglyphSrc = triggerImage.dataset.anaglyph;
+                const stereoSrc = triggerImage.dataset.stereo;
+
+                // Verificamos el estado del interruptor 'viewToggle'
+                // .checked es 'true' si está en modo Anaglifo, 'false' si está en modo Estéreo
+                const isAnaglyphMode = viewToggle.checked;
+
+                // Asignamos la imagen correcta al 'src' de la imagen del modal
+                if (isAnaglyphMode) {
+                    modalImage.src = anaglyphSrc;
+                } else {
+                    modalImage.src = stereoSrc;
+                }
+            });
+
+            // Opcional: Limpiar el 'src' cuando el modal se cierra
+            // Esto evita que se vea la imagen anterior parpadeando si la siguiente tarda en cargar
+            imageModal.addEventListener('hidden.bs.modal', function () {
+                modalImage.src = '';
+            });
+
+
+            // --- 2. Lógica para la etiqueta del interruptor ---
+            
+            const toggleLabel = document.getElementById('toggleLabel');
+            
+            viewToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    toggleLabel.textContent = 'Modo: Anaglifo';
+                } else {
+                    toggleLabel.textContent = 'Modo: Estéreo';
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
